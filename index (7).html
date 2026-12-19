@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دار — عقارات للبيع والإيجار</title>
+<meta name="description" content="دار: شقق وفلل ودوبلكسات للبيع. وحدات في المعادي ومدينة نصر والتجمع والشيخ زايد، مع بحث بالمساحة والسعر.">
+<meta name="theme-color" content="#0f2137">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Noto+Kufi+Arabic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f2137;
+    --navy-2:#17324f;
+    --gold:#b58b45;
+    --gold-2:#d8b678;
+    --sand:#f7f4ee;
+    --white:#fff;
+    --ink:#1b2330;
+    --muted:#6d7684;
+    --line:#e4e0d7;
+    --shadow:0 20px 50px -30px rgba(15,33,55,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:'Almarai',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:'Noto Kufi Arabic','Almarai',sans-serif;margin:0;line-height:1.35;font-weight:900;letter-spacing:-.01em}
+  .wrap{width:min(1160px,92vw);margin-inline:auto}
+  .section{padding:clamp(52px,8vw,100px) 0}
+  .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:.7rem}
+  .h2{font-size:clamp(1.6rem,3.6vw,2.5rem);margin-bottom:.5rem}
+  .lead{color:var(--muted);max-width:56ch;margin:0 0 2.2rem;font-size:.98rem}
+
+  header{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .brand .mark{
+    width:42px;height:42px;border-radius:10px;background:var(--navy);color:var(--gold-2);
+    display:grid;place-items:center;font-family:'Noto Kufi Arabic';font-weight:900;font-size:1.1rem;
+  }
+  .brand b{display:block;font-size:1.2rem;line-height:1;font-family:'Noto Kufi Arabic'}
+  .brand span{font-size:.64rem;letter-spacing:.22em;color:var(--muted)}
+  .nav-links{display:none;gap:1.8rem;font-size:.92rem;font-weight:700;color:#33404f}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-cta{display:none;background:var(--navy);color:#fff;padding:.65rem 1.4rem;border-radius:8px;font-weight:700;font-size:.88rem}
+  .nav-cta:hover{background:var(--navy-2)}
+  .burger{background:none;border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem;display:grid;gap:4px;cursor:pointer}
+  .burger i{display:block;width:20px;height:2px;background:var(--navy)}
+  .m-menu{display:none;border-top:1px solid var(--line);padding:.4rem 0 1rem}
+  .m-menu.open{display:block}
+  .m-menu a{display:block;padding:.75rem .2rem;font-weight:700;border-bottom:1px solid var(--line)}
+  @media(min-width:900px){.nav-links,.nav-cta{display:flex}.burger,.m-menu{display:none!important}}
+
+  /* hero */
+  .hero{position:relative;color:#fff;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(10,22,36,.95) 0%,rgba(10,22,36,.86) 42%,rgba(10,22,36,.25) 100%)}
+  .hero-in{position:relative;z-index:2;padding:clamp(56px,9vw,110px) 0 clamp(44px,7vw,84px)}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.6rem);max-width:20ch;margin-bottom:1rem}
+  .hero p{color:#d7dee7;max-width:46ch;margin:0 0 2rem;font-size:1.02rem}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;font-size:.8rem;color:#cfd8e2}
+  .hero-tags span{border:1px solid rgba(255,255,255,.25);padding:.3rem .8rem;border-radius:100px}
+
+  /* search bar */
+  .searchbar{
+    position:relative;z-index:3;background:#fff;border-radius:14px;box-shadow:var(--shadow);
+    padding:1rem;display:grid;gap:.8rem;margin-top:-28px;border:1px solid var(--line);
+  }
+  .searchbar .f label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin-bottom:.25rem;letter-spacing:.06em}
+  .searchbar select,.searchbar input{
+    width:100%;border:1px solid var(--line);background:var(--sand);border-radius:8px;padding:.65rem .8rem;
+    font-family:inherit;font-size:.9rem;color:var(--ink);
+  }
+  .searchbar button{
+    background:var(--gold);color:#fff;border:0;border-radius:8px;padding:.85rem 1.4rem;font-family:inherit;
+    font-weight:800;font-size:.92rem;cursor:pointer;transition:.2s;align-self:end;
+  }
+  .searchbar button:hover{background:#9c7538}
+  @media(min-width:820px){.searchbar{grid-template-columns:1.1fr 1.1fr 1fr auto;gap:1rem;padding:1.1rem 1.2rem}}
+
+  /* listings */
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:100px;padding:.5rem 1.15rem;
+    font-family:inherit;font-weight:700;font-size:.86rem;color:#3b4757;cursor:pointer;transition:.2s;
+  }
+  .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .listing{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.25s;display:flex;flex-direction:column}
+  .listing:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .l-media{position:relative}
+  .l-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .l-badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.94);color:var(--navy);font-size:.72rem;font-weight:800;padding:.25rem .7rem;border-radius:6px}
+  .l-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+  .l-body h3{font-size:1.08rem;margin-bottom:.35rem}
+  .l-loc{color:var(--muted);font-size:.84rem;margin:0 0 .8rem}
+  .specs{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.8rem;color:#4b5768;border-top:1px solid var(--line);padding-top:.8rem;margin-bottom:.9rem}
+  .specs span{display:flex;align-items:center;gap:.3rem}
+  .price{font-family:'Noto Kufi Arabic';font-size:1.15rem;font-weight:900;color:var(--navy);margin-top:auto}
+  .price small{font-family:'Almarai';font-size:.72rem;color:var(--muted);font-weight:400}
+  .empty{display:none;text-align:center;padding:3rem 1rem;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+  .data-note{font-size:.78rem;color:var(--muted);margin-top:1.4rem}
+
+  /* services */
+  .services{background:var(--sand);border-block:1px solid var(--line)}
+  .svc-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.4rem}
+  .svc .n{font-family:'Noto Kufi Arabic';color:var(--gold);font-weight:900;font-size:.85rem;letter-spacing:.1em}
+  .svc h3{font-size:1.15rem;margin:.5rem 0 .5rem}
+  .svc p{margin:0;color:var(--muted);font-size:.9rem}
+
+  /* steps + form */
+  .sell-grid{display:grid;gap:2.4rem;align-items:start}
+  .steps{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem;counter-reset:s}
+  .steps li{display:flex;gap:.9rem;align-items:flex-start;counter-increment:s}
+  .steps li::before{
+    content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:.85rem;margin-top:.2rem;
+  }
+  .steps b{display:block;font-size:.98rem}
+  .steps span{font-size:.87rem;color:var(--muted)}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(1.3rem,3vw,2rem);box-shadow:var(--shadow)}
+  .field{margin-bottom:.95rem}
+  .field label{display:block;font-size:.8rem;font-weight:800;color:#48566a;margin-bottom:.3rem}
+  .field input,.field select,.field textarea{
+    width:100%;padding:.75rem .85rem;border:1px solid var(--line);border-radius:9px;background:var(--sand);
+    font-family:inherit;font-size:.93rem;color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .submit{width:100%;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:.9rem;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;transition:.2s}
+  .submit:hover{background:var(--navy-2)}
+  .thanks{display:none;margin-top:.9rem;background:#f2f7ee;border:1px solid #cfe0c4;color:#33512c;padding:.9rem;border-radius:9px;font-size:.88rem}
+  .thanks.show{display:block}
+  @media(min-width:880px){.sell-grid{grid-template-columns:1fr 1fr;gap:3.4rem}}
+
+  footer{background:var(--navy);color:#b9c6d4;padding:2.8rem 0 2rem;font-size:.86rem}
+  .f-top{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;padding-bottom:1.7rem;border-bottom:1px solid rgba(255,255,255,.14)}
+  .f-top b{color:#fff;font-family:'Noto Kufi Arabic';font-size:1.2rem}
+  .f-links{display:flex;flex-wrap:wrap;gap:1.3rem;font-weight:700;color:#dde5ee}
+  .f-bot{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;padding-top:1.3rem;font-size:.78rem;color:#8fa0b3}
+  .demo{display:inline-flex;align-items:center;gap:.4rem;border:1px solid rgba(216,182,120,.5);color:var(--gold-2);padding:.3rem .85rem;border-radius:100px;font-weight:700}
+  [data-reveal]{opacity:1;transform:none}
+  .js [data-reveal]{transform:translateY(16px);transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+  .js [data-reveal].in{transform:none}
+  @media(prefers-reduced-motion:reduce){.js [data-reveal]{transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top">
+        <span class="mark">دار</span>
+        <span><b>دار</b><span>REAL ESTATE</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#listings">الوحدات</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#sell">اعرض وحدتك</a>
+        <a href="#contact">تواصل</a>
+      </div>
+      <a class="nav-cta" href="#sell">اعرض وحدتك</a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+    </nav>
+    <div class="m-menu" id="mMenu">
+      <a href="#listings">الوحدات</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#sell">اعرض وحدتك</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="bg" src="villa-hero.jpg" alt="فيلا معروضة">
+  <div class="wrap hero-in">
+    <span class="eyebrow" style="color:var(--gold-2)">شقق · فلل · دوبلكس</span>
+    <h1>وحدتك الجديدة، بمعلومات واضحة من أول مرة</h1>
+    <p>وحدات للبيع في المعادي ومدينة نصر والتجمع والشيخ زايد. كل وحدة معاها المساحة، عدد الغرف، والسعر — من غير مكالمات مفاجئة.</p>
+    <div class="hero-tags">
+      <span>معاينة قبل الدفع</span>
+      <span>عقد موثّق</span>
+      <span>متابعة مع المالك</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <form class="searchbar" id="searchbar">
+    <div class="f"><label for="sType">نوع الوحدة</label>
+      <select id="sType"><option value="all">كل الأنواع</option><option value="شقة">شقة</option><option value="فيلا">فيلا</option><option value="دوبلكس">دوبلكس</option></select>
+    </div>
+    <div class="f"><label for="sArea">المنطقة</label>
+      <select id="sArea"><option value="all">كل المناطق</option><option>المعادي</option><option>مدينة نصر</option><option>التجمع الخامس</option><option>الشيخ زايد</option><option>الزمالك</option><option>6 أكتوبر</option></select>
+    </div>
+    <div class="f"><label for="sBudget">الميزانية</label>
+      <select id="sBudget"><option value="all">أي سعر</option><option value="0-3000000">لحد 3 مليون</option><option value="3000000-6000000">3 — 6 مليون</option><option value="6000000-99999999">أكتر من 6 مليون</option></select>
+    </div>
+    <button type="submit">اعرض النتائج</button>
+  </form>
+</div>
+
+<section class="section" id="listings">
+  <div class="wrap">
+    <span class="eyebrow">الوحدات المعروضة</span>
+    <h2 class="h2">اختار من الوحدات المتاحة</h2>
+    <p class="lead">الوحدات محدّثة، والسعر النهائي بيتأكد مع المالك قبل أي اتفاق.</p>
+
+    <div class="filters" id="chips">
+      <button class="chip active" data-type="all">الكل</button>
+      <button class="chip" data-type="شقة">شقق</button>
+      <button class="chip" data-type="فيلا">فلل</button>
+      <button class="chip" data-type="دوبلكس">دوبلكس</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="listing" data-type="شقة" data-area="المعادي" data-price="2850000" data-reveal>
+        <div class="l-media"><img src="unit1.jpg" alt="شقة في المعادي" loading="lazy"><span class="l-badge">للبيع</span></div>
+        <div class="l-body">
+          <h3>شقة 140 م — 3 غرف</h3>
+          <p class="l-loc">المعادي · الدور الثالث · تشطيب سوبر لوكس</p>
+          <div class="specs"><span>140 م²</span><span>3 غرف</span><span>2 حمام</span><span>ريسبشن 30 م</span></div>
+          <div class="price">2,850,000 <small>جنيه</small></div>
+        </div>
+      </article>
+
+      <article class="listing" data-type="فيلا" data-area="الشيخ زايد" data-price="9400000" data-reveal>
+        <div class="l-media"><img src="unit2.jpg" alt="فيلا في الشيخ زايد" loading="lazy"><span class="l-badge">للبيع</span></div>
+        <div class="l-body">
+          <h3>فيلا 320 م — 5 غرف</h3>
+          <p class="l-loc">الشيخ زايد · حديقة خاصة · بحمام سباحة</p>
+          <div class="specs"><span>320 م²</span><span>5 غرف</span><span>4 حمام</span><span>حديقة</span></div>
+          <div class="price">9,400,000 <small>جنيه</small></div>
+        </div>
+      </article>
+
+      <article class="listing" data-type="شقة" data-area="مدينة نصر" data-price="1750000" data-reveal>
+        <div class="l-media"><img src="unit3.jpg" alt="شقة في مدينة نصر" loading="lazy"><span class="l-badge">للبيع</span></div>
+        <div class="l-body">
+          <h3>شقة 95 م — 2 غرف</h3>
+          <p class="l-loc">مدينة نصر · الحي العاشر · جاهزة للسكن</p>
+          <div class="specs"><span>95 م²</span><span>2 غرف</span><span>1 حمام</span><span>مطبخ</span></div>
+          <div class="price">1,750,000 <small>جنيه</small></div>
+        </div>
+      </article>
+
+      <article class="listing" data-type="دوبلكس" data-area="التجمع الخامس" data-price="5200000" data-reveal>
+        <div class="l-media"><img src="unit4.jpg" alt="دوبلكس في التجمع الخامس" loading="lazy"><span class="l-badge">للبيع</span></div>
+        <div class="l-body">
+          <h3>دوبلكس 210 م — 4 غرف</h3>
+          <p class="l-loc">التجمع الخامس · رووف · كمبوند مسوّر</p>
+          <div class="specs"><span>210 م²</span><span>4 غرف</span><span>3 حمام</span><span>رووف 40 م</span></div>
+          <div class="price">5,200,000 <small>جنيه</small></div>
+        </div>
+      </article>
+
+      <article class="listing" data-type="شقة" data-area="الزمالك" data-price="6100000" data-reveal>
+        <div class="l-media"><img src="unit5.jpg" alt="شقة في الزمالك" loading="lazy"><span class="l-badge">للبيع</span></div>
+        <div class="l-body">
+          <h3>شقة 180 م — 3 غرف</h3>
+          <p class="l-loc">الزمالك · فيو نيل · عمارة قديمة مجددة</p>
+          <div class="specs"><span>180 م²</span><span>3 غرف</span><span>2 حمام</span><span>فيو نيل</span></div>
+          <div class="price">6,100,000 <small>جنيه</small></div>
+        </div>
+      </article>
+
+      <article class="listing" data-type="فيلا" data-area="6 أكتوبر" data-price="11500000" data-reveal>
+        <div class="l-media"><img src="unit6.jpg" alt="فيلا في 6 أكتوبر" loading="lazy"><span class="l-badge">للبيع</span></div>
+        <div class="l-body">
+          <h3>فيلا 400 م — 6 غرف</h3>
+          <p class="l-loc">6 أكتوبر · كمبوند · تسليم فوري</p>
+          <div class="specs"><span>400 م²</span><span>6 غرف</span><span>5 حمام</span><span>جراج 2</span></div>
+          <div class="price">11,500,000 <small>جنيه</small></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="empty" id="empty">مفيش وحدات مطابقة للفلتر ده. جرّب توسّع الميزانية أو تغيّر المنطقة.</div>
+    <p class="data-note">الوحدات والأسعار على الصفحة دي بيانات تجريبية للعرض، مش وحدات حقيقية معروضة.</p>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <span class="eyebrow">خدماتنا</span>
+    <h2 class="h2">بنساعدك من أول معاينة لحد العقد</h2>
+    <div class="svc-grid" style="margin-top:2rem">
+      <div class="svc" data-reveal><span class="n">01</span><h3>بيع وشراء</h3><p>بنعرض الوحدة على المستأجرين والمشترين الجادين، وبنرتب المعاينات في وقت يناسبك.</p></div>
+      <div class="svc" data-reveal><span class="n">02</span><h3>إيجار</h3><p>عقود إيجار واضحة، ومتابعة مع المالك والمستأجر على الصيانة والدفع.</p></div>
+      <div class="svc" data-reveal><span class="n">03</span><h3>تسويق الوحدات</h3><p>صور، فيديو، وخطة عرض للوحدة على الصفحات والمنصات العقارية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sell">
+  <div class="wrap sell-grid">
+    <div>
+      <span class="eyebrow">اعرض وحدتك</span>
+      <h2 class="h2">عندك وحدة للبيع أو الإيجار؟</h2>
+      <p class="lead">ابعتلنا بيانات الوحدة، وهنرجعلك بخطة عرض وسعر مقترح خلال يوم عمل.</p>
+      <ol class="steps">
+        <li><div><b>بيانات الوحدة</b><span>المساحة، عدد الغرف، والمنطقة.</span></div></li>
+        <li><div><b>معاينة وتصوير</b><span>بنزور الوحدة ونصوّرها لو محتاجة صور.</span></div></li>
+        <li><div><b>عرض على المستحقين</b><span>بنعرضها على قائمة المشترين والمستأجرين المهتمين.</span></div></li>
+      </ol>
+    </div>
+    <form class="form-card" id="sellForm" novalidate>
+      <div class="field"><label for="fname">الاسم</label><input id="fname" required placeholder="اسمك"></div>
+      <div class="field"><label for="fphone">رقم الموبايل</label><input id="fphone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="row2">
+        <div class="field"><label for="ftype">نوع الوحدة</label>
+          <select id="ftype"><option>شقة</option><option>فيلا</option><option>دوبلكس</option><option>مكتب</option></select>
+        </div>
+        <div class="field"><label for="fdeal">نوع العرض</label>
+          <select id="fdeal"><option>للبيع</option><option>للإيجار</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="farea">المنطقة</label><input id="farea" placeholder="مثال: المعادي"></div>
+        <div class="field"><label for="fsize">المساحة (م²)</label><input id="fsize" inputmode="numeric" placeholder="140"></div>
+      </div>
+      <div class="field"><label for="fnote">ملاحظات</label><textarea id="fnote" rows="3" placeholder="الدور، التشطيب، أي تفاصيل تانية"></textarea></div>
+      <button class="submit" type="submit">ابعت بيانات الوحدة</button>
+      <div class="thanks" id="sthanks"></div>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <b>دار</b>
+        <p style="margin:.4rem 0 0;max-width:36ch">بيع وإيجار وتسويق وحدات سكنية. معاينة، تفاوض، وعقد موثّق.</p>
+      </div>
+      <div class="f-links">
+        <a href="#listings">الوحدات</a>
+        <a href="#services">خدماتنا</a>
+        <a href="#sell">اعرض وحدتك</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 دار. كل الحقوق محفوظة.</span>
+      <a class="demo" href="https://www.facebook.com/webline.eg" target="_blank" rel="noopener">نموذج تصميم من WebLine</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const burger = document.getElementById('burger');
+  const mm = document.getElementById('mMenu');
+  burger.addEventListener('click', () => {
+    const open = mm.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+  const cards = Array.from(document.querySelectorAll('.listing'));
+  const empty = document.getElementById('empty');
+  let activeType = 'all';
+
+  function apply(type, area, budget){
+    let shown = 0;
+    cards.forEach(c => {
+      const okType = type === 'all' || c.dataset.type === type;
+      const okArea = !area || area === 'all' || c.dataset.area === area;
+      let okBudget = true;
+      if (budget && budget !== 'all') {
+        const [lo, hi] = budget.split('-').map(Number);
+        const p = Number(c.dataset.price);
+        okBudget = p >= lo && p <= hi;
+      }
+      const show = okType && okArea && okBudget;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeType = chip.dataset.type;
+      apply(activeType, document.getElementById('sArea').value, document.getElementById('sBudget').value);
+    });
+  });
+
+  document.getElementById('searchbar').addEventListener('submit', e => {
+    e.preventDefault();
+    const t = document.getElementById('sType').value;
+    const a = document.getElementById('sArea').value;
+    const b = document.getElementById('sBudget').value;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.type === t));
+    activeType = t;
+    apply(t, a, b);
+    document.getElementById('listings').scrollIntoView({behavior:'smooth'});
+  });
+
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  document.getElementById('sellForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('fname').value.trim();
+    const p = document.getElementById('fphone').value.trim();
+    const box = document.getElementById('sthanks');
+    if (!n || p.length < 8) {
+      box.textContent = 'اكتب الاسم ورقم موبايل صحيح.';
+      box.style.background = '#fbeae5'; box.style.borderColor = '#e8c3b7'; box.style.color = '#8c3a22';
+      box.classList.add('show'); return;
+    }
+    box.style.cssText = '';
+    box.textContent = 'وصلنا يا ' + n + '. ده نموذج تجريبي من WebLine، فالبيانات مش بتوصل لمكتب عقاري فعلي. عايز موقع زي ده؟ كلّمنا على فيسبوك WebLine.';
+    box.classList.add('show');
+  });
+</script>
+</body>
+</html>
